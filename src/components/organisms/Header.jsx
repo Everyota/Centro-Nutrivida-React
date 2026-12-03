@@ -15,6 +15,9 @@ export function Header() {
                         <li><NavLink to="/iniciar-sesion">Login</NavLink></li>
                         <li><NavLink to="/registro">Registro</NavLink></li>
                         <li><NavLink to="/contacto">Contacto</NavLink></li>
+                        {
+                            (usuario && usuario.rol == "ADMIN") && <li><NavLink to="/administracion">Administración</NavLink></li>
+                        }
 
                     </ul>
                 </nav>
