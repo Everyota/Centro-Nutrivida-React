@@ -68,11 +68,11 @@ export function RegisterContainer() {
         const formularioValido = validateForm();
         if (formularioValido) {
             const usuarioRegistrado = await registrar(formData);
-            if (usuarioRegistrado) {
+            if (!usuarioRegistrado.error) {
                 alert("Usuario registrado");
                 navigate("/iniciar-sesion");
             } else {
-                alert("Error al registrar usuario. Inténtelo de nuevo.");
+                alert(usuarioRegistrado.mensaje);
             }
         } else {
             alert("Revise los campos marcados antes de continuar.");

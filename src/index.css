@@ -313,6 +313,24 @@ footer {
   padding: 30px 0;
 }
 
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #b02a37;
+}
+
 /* =========================
    RESPONSIVE
    ========================= */

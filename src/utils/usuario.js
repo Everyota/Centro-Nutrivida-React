@@ -16,3 +16,7 @@ export function obtenerUsuario() {
     }
     return null;
 }
+
+export function eliminarUsuario() {
+    localStorage.removeItem(STORAGE_KEY);
+}

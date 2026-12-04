@@ -25,9 +25,15 @@ export async function registrar(usuario) {
                 "Content-Type": "application/json"
             }
         });
-        return data;
+        return {
+            error: false,
+            usuario: data
+        };
     } catch (error) {
         console.error("Error en registro:", error);
-        return null;
+        return {
+            error: true,
+            mensaje: "Error al registrar usuario: " + error.message,
+        }
     }
 }

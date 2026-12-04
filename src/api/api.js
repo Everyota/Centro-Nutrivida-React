@@ -17,7 +17,7 @@ export async function pedir(ruta, opciones = {}) {
     if (!res.ok) {
         // Intentamos leer el mensaje de error que mandó el backend
         const cuerpo = await res.json().catch(() => ({}));
-        throw new Error(cuerpo.error || `HTTP ${res.status}`);
+        throw new Error(cuerpo.mensaje || `HTTP ${res.status}`);
     }
     // 204 No Content no trae body → no hay nada que convertir a JSON
     if (res.status === 204) return null;
