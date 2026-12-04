@@ -1,4 +1,5 @@
 import { Button } from "../atoms/Button";
+import { leerImagenDesdeBackend } from "../../utils/imagenes";
 
 // Reutiliza el estilo de tarjeta de productos (.producto) para mostrar un elemento editable
 export function AdminItemCard({
@@ -12,7 +13,7 @@ export function AdminItemCard({
 }) {
     return (
         <article className="producto">
-            <img src={imagen} alt={nombre} />
+            <img src={leerImagenDesdeBackend(imagen)} alt={nombre} />
             <div className="producto-contenido">
                 <h3>{nombre}</h3>
                 {subtitulo && <p><em>{subtitulo}</em></p>}
