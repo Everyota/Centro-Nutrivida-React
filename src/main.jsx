@@ -1,5 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap-icons/font/bootstrap-icons.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './index.css'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { HomePage } from './components/pages/HomePage.jsx'
@@ -8,6 +11,9 @@ import { LoginPage } from './components/pages/LoginPage.jsx'
 import { RegisterPage } from './components/pages/RegisterPage.jsx'
 import { ContactPage } from './components/pages/ContactPage.jsx'
 import { AdminPage } from './components/pages/AdminPage.jsx'
+import { RutaProtegida } from './components/templates/RutaProtegida'
+
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -18,7 +24,11 @@ createRoot(document.getElementById('root')).render(
     <Route path='/registro' element={<RegisterPage />} />
     <Route path='/contacto' element={<ContactPage />} />
     <Route path="/categoria/:idCategoria" element={<ServicePage />} />
-    <Route path="/administracion" element={<AdminPage />} />
+        <Route path="/administracion" element={
+        <RutaProtegida rol="ADMIN">
+            <AdminPage />
+        </RutaProtegida>
+    } />
    </Routes>
    
    </BrowserRouter>

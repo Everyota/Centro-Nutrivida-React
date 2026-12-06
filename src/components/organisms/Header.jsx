@@ -1,5 +1,4 @@
-import { NavLink } from "react-router";
-import { useNavigate } from "react-router";
+import { NavLink, Link, useNavigate } from "react-router";
 import { obtenerUsuario, eliminarUsuario } from "../../utils/usuario";
 
 export function Header() {
@@ -8,48 +7,96 @@ export function Header() {
     const usuario = obtenerUsuario();
 
     const cerrarSesion = () => {
-        eliminarUsuario();
+        eliminarUsuario(); // Borra el usuario y el token
         navigate("/"); // Redirigimos a la página de inicio
     }
+
     return (
-        <header>
-            <div className="contenedor encabezado">
-                <img src="/img/logo.png" width="150" alt="Logo NutriVida" />
-                <nav aria-label="Navegación principal">
-                    <ul>
-                        {/* Usamos NavLink para navegar por ReactRouter */}
-                        <li><NavLink to="/">Inicio</NavLink></li>
-                        <li><NavLink to="/iniciar-sesion">Login</NavLink></li>
-                        <li><NavLink to="/registro">Registro</NavLink></li>
-                        <li><NavLink to="/contacto">Contacto</NavLink></li>
-                        {
-                            (usuario && usuario.rol == "ADMIN") && <li><NavLink to="/administracion">Administración</NavLink></li>
-                        }
+        <header className="sticky-top">
+            {/* navbar-expand-lg: en pantallas grandes se ve el menú completo, en celular se colapsa */}
+            <nav className="navbar navbar-expand-lg navbar-nutrivida py-2" aria-label="Navegación principal">
+                <div className="container">
+                    {/* Logo que lleva al inicio */}
+                    <Link className="navbar-brand" to="/">
+                        <img src="/img/logo.png" width="140" alt="Logo NutriVida" />
+                    </Link>
 
-                    </ul>
-                </nav>
-                {
-                    /* Si hay usuario en localStorage, lo mostramos aquí */
-                    usuario && <p id="usuario-actual">¡Bienvenido/a {usuario.nombres}!<button class="btn-logout" aria-label="Cerrar sesión" onClick={cerrarSesion}>
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            width="20" height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                            <polyline points="16 17 21 12 16 7" />
-                            <line x1="21" y1="12" x2="9" y2="12" />
-                        </svg>
-                    </button></p>
-                }
+                    {/* Botón de "hamburguesa" que aparece en celular */}
+                    <button
+                        className="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal"
+                        aria-expanded="false"
+                        aria-label="Abrir menú"
+                    >
+                        <span className="navbar-toggler-icon"></span>
+                    </button>
 
-                <button id="btn-carrito" className="btn-carrito">
-                    Reserva de hora (<span id="contador-carrito">0</span>)
-                </button>
-            </div>
+                    <div className="collapse navbar-collapse" id="menuPrincipal">
+                        <ul className="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                            <li className="nav-item">
+                                <NavLink className="nav-link" to="/" end>
+                                    <i className="bi bi-house-heart me-1"></i>Inicio
+                                </NavLink>
+                            </li>
+                            <li className="nav-item">
+                                <NavLink className="nav-link" to="/contacto">
+                                    <i className="bi bi-envelope-heart me-1"></i>Contacto
+                                </NavLink>
+                            </li>
+                            {
+                                /* Solo el administrador ve este link */
+                                (usuario && usuario.rol == "ADMIN") &&
+                                <li className="nav-item">
+                                    <NavLink className="nav-link" to="/administracion">
+                                        <i className="bi bi-speedometer2 me-1"></i>Administración
+                                    </NavLink>
+                                </li>
+                            }
+                            {
+                                /* Si NO hay sesión, mostramos Login y Registro */
+                                !usuario && <>
+                                    <li className="nav-item">
+                                        <NavLink className="nav-link" to="/iniciar-sesion">
+                                            <i className="bi bi-box-arrow-in-right me-1"></i>Login
+                                        </NavLink>
+                                    </li>
+                                    <li className="nav-item">
+                                        <NavLink className="nav-link" to="/registro">
+                                            <i className="bi bi-person-plus me-1"></i>Registro
+                                        </NavLink>
+                                    </li>
+                                </>
+                            }
+                        </ul>
+
+                        <div className="d-flex align-items-center gap-2">
+                            {
+                                /* Si hay sesión, saludamos y mostramos el botón de cerrar sesión */
+                                usuario && <>
+                                    <span className="saludo-usuario">
+                                        <i className="bi bi-person-circle me-1"></i>
+                                        ¡Hola, {usuario.nombres}!
+                                    </span>
+                                    <button
+                                        type="button"
+                                        className="btn btn-light btn-sm rounded-pill text-danger"
+                                        aria-label="Cerrar sesión"
+                                        onClick={cerrarSesion}
+                                    >
+                                        <i className="bi bi-box-arrow-right"></i>
+                                    </button>
+                                </>
+                            }
+                            <Link to="/" className="btn btn-light rounded-pill fw-semibold px-3">
+                                <i className="bi bi-calendar-heart me-1"></i>Reservar hora
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </nav>
         </header>
     )
 }
