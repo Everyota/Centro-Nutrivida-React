@@ -10,9 +10,6 @@ export function validarCorreo(correo) {
     return "El correo no puede superar los 100 caracteres.";
   }
 
-  if (!patronCorreo.test(correo)) {
-    return "Use un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.";
-  }
 
   return "";
 }

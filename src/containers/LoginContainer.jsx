@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { validarCorreo } from "../utils/validaciones";
 import { LoginForm } from "../components/organisms/LoginForm";
 import { login } from "../api/auth";
-import { guardarUsuario } from "../utils/usuario";
+import { guardarUsuario, guardarToken } from "../utils/usuario";
 
 export function LoginContainer() {
     const navigate = useNavigate(); // Hook de React Router para navegar entre rutas
@@ -67,7 +67,8 @@ export function LoginContainer() {
             console.log("Usuario iniciado:", usuarioIniciado);
             if (usuarioIniciado) {
                 // Agregamos el usuario al localStorage
-                guardarUsuario(usuarioIniciado);
+                guardarToken(usuarioIniciado.token);
+                guardarUsuario(usuarioIniciado.usuario);
                 // Navegamos con ReactRouter a la vista home
                 navigate("/")
             } else {

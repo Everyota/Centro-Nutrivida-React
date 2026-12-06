@@ -1,5 +1,5 @@
-
 const STORAGE_KEY = 'usuario';
+const TOKEN_KEY = 'token';
 
 export function guardarUsuario(usuario) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(usuario));
@@ -17,6 +17,18 @@ export function obtenerUsuario() {
     return null;
 }
 
+// Guarda el token JWT que entrega el backend
+export function guardarToken(token) {
+    localStorage.setItem(TOKEN_KEY, token);
+}
+
+// Devuelve el token guardado (o null)
+export function obtenerToken() {
+    return localStorage.getItem(TOKEN_KEY);
+}
+
+// Cerrar sesión: borra el usuario y el token
 export function eliminarUsuario() {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(TOKEN_KEY);
 }
