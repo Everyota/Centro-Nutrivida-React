@@ -332,4 +332,160 @@ footer {
   .grilla-productos {
     grid-template-columns: 1fr;
   }
+
+  
+/* =========================
+   PASO 3: INICIO DINÁMICO
+   ========================= */
+
+/* ---- Carrusel ---- */
+.hero-carrusel {
+  background: linear-gradient(135deg, #eaf6ee 0%, #e4f1f6 100%);
+  overflow: hidden;
+}
+
+.min-vh-hero {
+  min-height: 480px;
+}
+
+.hero-etiqueta {
+  background: white;
+  color: var(--nv-verde-oscuro);
+  font-weight: 600;
+  padding: 8px 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.hero-carrusel h1 {
+  color: var(--nv-texto);
+}
+
+/* Cada vez que cambia la diapositiva, el texto entra desde la izquierda */
+.hero-carrusel .carousel-item.active .hero-texto {
+  animation: entrarIzquierda 0.8s ease both;
+}
+
+/* ...y la imagen entra con zoom y luego "flota" */
+.hero-carrusel .carousel-item.active .hero-imagen {
+  animation: entrarZoom 0.8s ease both, flotar 4s ease-in-out 0.8s infinite;
+}
+
+.hero-imagen {
+  max-height: 380px;
+  border-radius: 24px;
+  box-shadow: var(--nv-sombra);
+}
+
+/* Flechas y puntitos con nuestros colores */
+.hero-carrusel .carousel-control-prev-icon,
+.hero-carrusel .carousel-control-next-icon {
+  background-color: var(--nv-verde-oscuro);
+  border-radius: 50%;
+  background-size: 55%;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.hero-carrusel .carousel-indicators [data-bs-target],
+.hero-carrusel .carousel-indicators button {
+  background-color: var(--nv-verde-oscuro);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  transition: width 0.3s;
+}
+
+.hero-carrusel .carousel-indicators button.active {
+  width: 30px;
+  border-radius: 10px;
+}
+
+@keyframes entrarIzquierda {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes entrarZoom {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ---- Franja de cifras ---- */
+.franja-cifras {
+  background: var(--nv-degradado);
+}
+
+.cifra-numero {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* ---- Tarjetas de beneficios ---- */
+.tarjeta-beneficio {
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--nv-sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-beneficio:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(46, 94, 72, 0.2);
+}
+
+.icono-circulo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--nv-degradado);
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s;
+}
+
+.tarjeta-beneficio:hover .icono-circulo {
+  transform: rotate(360deg);
+}
+
+/* ---- Video ---- */
+.video-redondeado {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--nv-sombra);
+}
+
+/* ---- Animación al hacer scroll (componente Aparecer) ---- */
+.aparecer {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.aparecer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Si la persona tiene activado "reducir movimiento", no animamos */
+@media (prefers-reduced-motion: reduce) {
+  .aparecer { opacity: 1; transform: none; transition: none; }
+  .hero-carrusel .carousel-item.active .hero-texto,
+  .hero-carrusel .carousel-item.active .hero-imagen { animation: none; }
+}
+
+@media (max-width: 991px) {
+  .min-vh-hero { min-height: auto; }
+  .hero-imagen { max-height: 240px; }
+}
+
 }
