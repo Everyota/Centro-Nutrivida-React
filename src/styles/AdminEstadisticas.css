@@ -1,0 +1,167 @@
+/* =========================
+   PANEL DE ADMINISTRACIÓN
+   ========================= */
+
+/* Banda de colores de arriba */
+.admin-encabezado {
+  background: var(--nv-degradado);
+  color: white;
+}
+
+/* Pestañas */
+.admin-pestanas .nav-link {
+  color: var(--nv-texto);
+  font-weight: 500;
+  border-radius: 50px;
+  padding: 8px 20px;
+  margin-right: 8px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s;
+}
+
+.admin-pestanas .nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.admin-pestanas .nav-link.active {
+  background: var(--nv-degradado);
+  color: white;
+}
+
+/* Tarjetas con números (KPI) */
+.tarjeta-estadistica {
+  --color-fondo: #e3f4e8;
+  --color-fuerte: #4e9e6c;
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--nv-sombra);
+  border-left: 6px solid var(--color-fuerte);
+  animation: subir 0.6s ease both;
+  transition: transform 0.3s;
+}
+
+.tarjeta-estadistica:hover {
+  transform: translateY(-5px);
+}
+
+.estadistica-verde   { --color-fondo: #e3f4e8; --color-fuerte: #4e9e6c; }
+.estadistica-celeste { --color-fondo: #e1f0f7; --color-fuerte: #3f88a8; }
+.estadistica-durazno { --color-fondo: #fdeadf; --color-fuerte: #d9774a; }
+.estadistica-lila    { --color-fondo: #eee6f8; --color-fuerte: #8a63c2; }
+
+.tarjeta-estadistica-icono {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--color-fondo);
+  color: var(--color-fuerte);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta-estadistica-titulo {
+  color: #6b7a72;
+  font-size: 0.9rem;
+}
+
+.tarjeta-estadistica-valor {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Tarjeta blanca genérica para gráficos y tablas */
+.panel-tarjeta {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--nv-sombra);
+  animation: subir 0.6s ease both;
+}
+
+.panel-tarjeta-titulo {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* Barras horizontales */
+.barra-nutrivida {
+  height: 10px;
+  border-radius: 10px;
+  background: #edf3ef;
+}
+
+.barra-nutrivida .progress-bar {
+  background: var(--nv-degradado);
+  border-radius: 10px;
+  animation: crecerAncho 1s ease both;
+}
+
+/* Gráfico de columnas */
+.grafico-columnas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 220px;
+  padding-top: 10px;
+}
+
+.grafico-columna {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.grafico-barra {
+  width: 100%;
+  max-width: 48px;
+  min-height: 4px;
+  background: var(--nv-degradado);
+  border-radius: 10px 10px 4px 4px;
+  transform-origin: bottom;
+  animation: crecerAlto 0.9s ease both;
+  transition: filter 0.2s;
+}
+
+.grafico-barra:hover {
+  filter: brightness(1.1);
+}
+
+.grafico-valor {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.grafico-etiqueta {
+  font-size: 0.8rem;
+  color: #6b7a72;
+  margin-top: 6px;
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes crecerAlto {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes crecerAncho {
+  from { width: 0; }
+}
