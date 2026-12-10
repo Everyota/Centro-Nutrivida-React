@@ -11,8 +11,8 @@ import { LoginPage } from './components/pages/LoginPage.jsx'
 import { RegisterPage } from './components/pages/RegisterPage.jsx'
 import { ContactPage } from './components/pages/ContactPage.jsx'
 import { AdminPage } from './components/pages/AdminPage.jsx'
+import { PerfilPage } from './components/pages/PerfilPage.jsx'
 import { RutaProtegida } from './components/templates/RutaProtegida'
-
 
 
 createRoot(document.getElementById('root')).render(
@@ -24,13 +24,19 @@ createRoot(document.getElementById('root')).render(
     <Route path='/registro' element={<RegisterPage />} />
     <Route path='/contacto' element={<ContactPage />} />
     <Route path="/categoria/:idCategoria" element={<ServicePage />} />
-        <Route path="/administracion" element={
+    <Route path="/administracion" element={
         <RutaProtegida rol="ADMIN">
             <AdminPage />
         </RutaProtegida>
     } />
+    {/* Perfil del paciente: solo pacientes con sesión iniciada */}
+    <Route path="/mi-perfil" element={
+        <RutaProtegida rol="PACIENTE">
+            <PerfilPage />
+        </RutaProtegida>
+    } />
    </Routes>
-   
+
    </BrowserRouter>
 
   </StrictMode>,

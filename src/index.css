@@ -889,6 +889,24 @@ footer {
   .min-vh-hero { min-height: auto; }
   .hero-imagen { max-height: 240px; }
 }
-
-
 }
+/* Puntos del carrusel */
+.hero-carrusel .carousel-indicators button {
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0 !important;
+  margin: 0 5px !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  opacity: 0.6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+.hero-carrusel .carousel-indicators button.active {
+  width: 30px !important;
+  border-radius: 10px !important;
+  background-color: var(--nv-verde-oscuro, #2e7d5b) !important;
+  opacity: 1;
+}
+

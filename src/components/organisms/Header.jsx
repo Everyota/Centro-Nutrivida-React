@@ -56,6 +56,15 @@ export function Header() {
                                 </li>
                             }
                             {
+                                /* Solo el paciente ve su perfil */
+                                (usuario && usuario.rol == "PACIENTE") &&
+                                <li className="nav-item">
+                                    <NavLink className="nav-link" to="/mi-perfil">
+                                        <i className="bi bi-person-heart me-1"></i>Mi perfil
+                                    </NavLink>
+                                </li>
+                            }
+                            {
                                 /* Si NO hay sesión, mostramos Login y Registro */
                                 !usuario && <>
                                     <li className="nav-item">
@@ -90,7 +99,7 @@ export function Header() {
                                     </button>
                                 </>
                             }
-                            <Link to="/" className="btn btn-light rounded-pill fw-semibold px-3">
+                            <Link to="/#servicios" className="btn btn-light rounded-pill fw-semibold px-3">
                                 <i className="bi bi-calendar-heart me-1"></i>Reservar hora
                             </Link>
                         </div>
